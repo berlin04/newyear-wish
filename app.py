@@ -1,21 +1,6 @@
 from flask import Flask, render_template_string, request
 import random
-from telegram import Update, WebAppInfo, InlineKeyboardButton, InlineKeyboardMarkup
-from telegram.ext import ApplicationBuilder, CommandHandler, ContextTypes
-
-TOKEN = "7966217901:AAFx-OxxjHL1OoreTQF44zquJmpdvqFQfHk"
-
-async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    keyboard = [
-        [InlineKeyboardButton("🎄 Войти в новогоднее приложение", web_app=WebAppInfo(url="https://твой_сервер/"))]
-    ]
-    reply_markup = InlineKeyboardMarkup(keyboard)
-    await update.message.reply_text("Нажмите кнопку, чтобы попасть в приложение:", reply_markup=reply_markup)
-
-app = ApplicationBuilder().token(TOKEN).build()
-app.add_handler(CommandHandler("start", start))
-
-app.run_polling()
+import os
 app = Flask(__name__)
 
 # 6 групп
@@ -114,9 +99,10 @@ def index():
                 groups[chosen].append(name)
                 result = chosen
             else:
-                result = "❌ Барлық топтар толық"
+                result = "❌ Барлық топтар"
 
     return render_template_string(HTML, result=result, groups=groups, max=MAX_IN_GROUP)
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    port = int(os.environ.get("PORT", 5000))  # Render передаст свой порт через переменную PORT
+    app.run(host="0.0.0.0", port=port, debug=True)
