@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Эксклюзивные Развлечения для Мероприятий</title>
+    
+    <!-- Подключение Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Подключение иконок Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Подключение шрифтов -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <!-- Настройка Tailwind и кастомные стили -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        light: '#ffffff',
+                        lighter: '#f8fafc',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f8fafc;
+            color: #1e293b;
+            overflow-x: hidden;
+            background-image: radial-gradient(circle at top right, rgba(253, 244, 255, 0.5) 0%, #f8fafc 100%);
+        }
+
+        /* Плавное появление элементов (Scroll Reveal) */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Эффект матового стекла для светлой темы */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 1);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.04);
+        }
+
+        /* Фоновые светящиеся сферы - нежные оттенки */
+        .glow-blob {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(168,85,247,0.15) 0%, rgba(0,0,0,0) 70%);
+            border-radius: 50%;
+            filter: blur(40px);
+            z-index: -1;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-30px) scale(1.1); }
+            100% { transform: translateY(0px) scale(1); }
+        }
+
+        /* Градиентный текст */
+        .text-gradient {
+            background: linear-gradient(135deg, #FF6B6B, #845EC2, #00C9FF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Навигация -->
+    <nav class="fixed w-full z-50 glass-panel border-b-0">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center gap-2">
+                    <i data-lucide="sparkles" class="text-purple-500 w-8 h-8"></i>
+                    <span class="font-heading font-bold text-lg md:text-xl tracking-wider uppercase text-gray-900">PHOTOBOX_<span class="text-purple-500">AKTOBE_1</span></span>
+                </div>
+                <!-- Десктопное меню -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#about" class="text-gray-600 hover:text-purple-600 transition text-sm font-medium uppercase tracking-wide">О нас</a>
+                    <a href="#services" class="text-gray-600 hover:text-purple-600 transition text-sm font-medium uppercase tracking-wide">Услуги</a>
+                    <a href="#packages" class="text-gray-600 hover:text-purple-600 transition text-sm font-medium uppercase tracking-wide">Пакеты</a>
+                    <a href="#gallery" class="text-gray-600 hover:text-purple-600 transition text-sm font-medium uppercase tracking-wide">Галерея</a>
+                </div>
+                <!-- Кнопка связи -->
+                <div class="hidden md:block">
+                    <a href="#contact" class="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white px-6 py-2.5 rounded-full font-medium transition shadow-[0_4px_15px_rgba(168,85,247,0.3)]">
+                        Связаться
+                    </a>
+                </div>
+                <!-- Мобильное меню (Гамбургер) -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-purple-600 focus:outline-none p-2">
+                        <i data-lucide="menu" class="w-8 h-8"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Мобильное выпадающее меню -->
+        <div id="mobile-menu" class="hidden md:hidden glass-panel border-t border-gray-200 absolute w-full left-0 bg-white/95">
+            <div class="px-4 pt-2 pb-6 space-y-2 text-center shadow-xl">
+                <a href="#about" class="block px-3 py-3 text-base font-medium text-gray-700 hover:text-purple-600 hover:bg-purple-50 rounded-lg">О нас</a>
+                <a href="#services" class="block px-3 py-3 text-base font-medium text-gray-700 hover:text-purple-600 hover:bg-purple-50 rounded-lg">Услуги</a>
+                <a href="#packages" class="block px-3 py-3 text-base font-medium text-gray-700 hover:text-purple-600 hover:bg-purple-50 rounded-lg">Пакеты</a>
+                <a href="#gallery" class="block px-3 py-3 text-base font-medium text-gray-700 hover:text-purple-600 hover:bg-purple-50 rounded-lg">Галерея</a>
+                <a href="#contact" class="block mt-4 bg-gradient-to-r from-purple-500 to-pink-500 text-white px-3 py-3 rounded-xl font-medium shadow-lg">Забронировать дату</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 1. Hero Section -->
+    <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden flex items-center min-h-[90vh]">
+        <!-- Декоративные пятна -->
+        <div class="glow-blob top-20 left-[-100px] bg-purple-400/20"></div>
+        <div class="glow-blob bottom-10 right-[-50px] bg-pink-400/20" style="animation-delay: -3s;"></div>
+        <div class="glow-blob top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-blue-400/20 w-[500px] h-[500px]"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-panel text-sm font-medium mb-8 text-purple-600 reveal">
+                <span class="relative flex h-3 w-3">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-purple-400 opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-3 w-3 bg-purple-500"></span>
+                </span>
+                Ваш праздник на новом уровне
+            </div>
+            <h1 class="font-heading text-5xl md:text-7xl lg:text-8xl font-800 tracking-tight mb-6 reveal text-gray-900" style="transition-delay: 100ms;">
+                Создаем <br class="hidden md:block" />
+                <span class="text-gradient">Незабываемые</span> Эмоции
+            </h1>
+            <p class="mt-6 text-lg md:text-xl text-gray-600 max-w-2xl mx-auto mb-10 reveal" style="transition-delay: 200ms;">
+                Инновационные интерактивные развлечения для свадеб, корпоративов и частных вечеринок. Сделаем ваше событие ярким, стильным и по-настоящему живым!
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center reveal" style="transition-delay: 300ms;">
+                <a href="#services" class="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white rounded-full font-semibold text-lg shadow-[0_10px_25px_rgba(219,39,119,0.3)] transform hover:scale-105 transition duration-300 text-center flex justify-center items-center gap-2">
+                    Выбрать услугу
+                    <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. About Services -->
+    <section id="about" class="py-20 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="reveal relative">
+                    <div class="absolute -inset-4 bg-gradient-to-r from-pink-100 to-purple-200 rounded-2xl opacity-50 blur-xl"></div>
+                    <div class="relative glass-panel p-8 md:p-12 rounded-3xl border border-gray-100 shadow-lg">
+                        <i data-lucide="heart-handshake" class="w-12 h-12 text-pink-500 mb-6"></i>
+                        <h2 class="font-heading text-3xl md:text-4xl font-bold mb-4 text-gray-900">Больше, чем просто развлечение</h2>
+                        <p class="text-gray-600 leading-relaxed mb-6">
+                            Мы не просто привозим оборудование. Мы приносим драйв, искренние улыбки и эстетику. Наша миссия — сохранить счастливые моменты вашего праздника так, чтобы они радовали вас долгие годы.
+                        </p>
+                        <ul class="space-y-4">
+                            <li class="flex items-center gap-3 text-gray-700 font-medium">
+                                <div class="w-8 h-8 rounded-full bg-purple-100 flex items-center justify-center flex-shrink-0 text-purple-600">
+                                    <i data-lucide="check" class="w-4 h-4"></i>
+                                </div>
+                                Современное оборудование премиум-класса
+                            </li>
+                            <li class="flex items-center gap-3 text-gray-700 font-medium">
+                                <div class="w-8 h-8 rounded-full bg-purple-100 flex items-center justify-center flex-shrink-0 text-purple-600">
+                                    <i data-lucide="check" class="w-4 h-4"></i>
+                                </div>
+                                Стильный внешний вид зон активности
+                            </li>
+                            <li class="flex items-center gap-3 text-gray-700 font-medium">
+                                <div class="w-8 h-8 rounded-full bg-purple-100 flex items-center justify-center flex-shrink-0 text-purple-600">
+                                    <i data-lucide="check" class="w-4 h-4"></i>
+                                </div>
+                                Мгновенный результат (фото и видео)
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="reveal space-y-6 lg:pl-10">
+                    <div class="flex items-start gap-4">
+                        <div class="bg-gradient-to-br from-pink-400 to-orange-400 p-3 rounded-2xl shadow-md">
+                            <i data-lucide="laugh" class="w-6 h-6 text-white"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold font-heading mb-2 text-gray-900">Чистые эмоции</h3>
+                            <p class="text-gray-600">Смех, радость и позитив — это то, ради чего работают наши интерактивные зоны. Гости не будут скучать ни минуты.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="bg-gradient-to-br from-purple-400 to-indigo-500 p-3 rounded-2xl shadow-md">
+                            <i data-lucide="image" class="w-6 h-6 text-white"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold font-heading mb-2 text-gray-900">Идеальные воспоминания</h3>
+                            <p class="text-gray-600">Физические фотографии на память и крутые видеоклипы для соцсетей останутся с вашими гостями навсегда.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Equipment / Services Section -->
+    <section id="services" class="py-24 relative bg-gray-50/50">
+        <div class="glow-blob top-[20%] right-[10%] bg-blue-300/20"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <span class="text-purple-600 font-semibold tracking-wider uppercase text-sm mb-2 block">Аттракционы</span>
+                <h2 class="font-heading text-4xl md:text-5xl font-bold mb-4 text-gray-900">Интерактивы для вашего события</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Выбирайте развлечения, которые идеально впишутся в формат вашего праздника.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+                <!-- Фотобокс -->
+                <div class="glass-panel p-8 rounded-3xl text-center border border-gray-200 hover:shadow-xl transition">
+                    <div class="w-20 h-20 mx-auto mb-6 rounded-2xl bg-gradient-to-br from-purple-400 to-pink-400 flex items-center justify-center text-white">
+                        <i data-lucide="camera" class="w-10 h-10"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Фотобокс</h3>
+                    <p class="text-gray-600 text-sm mb-4">
+                        Моментальная печать фото с профессиональным светом и реквизитом.
+                    </p>
+                    <p class="text-xs text-gray-500">Фото за 10 секунд • Живые эмоции • Память навсегда</p>
+                </div>
+            
+                <!-- 360 -->
+                <div class="glass-panel p-8 rounded-3xl text-center border border-gray-200 hover:shadow-xl transition">
+                    <div class="w-20 h-20 mx-auto mb-6 rounded-2xl bg-gradient-to-br from-pink-400 to-orange-400 flex items-center justify-center text-white">
+                        <i data-lucide="aperture" class="w-10 h-10"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Видеоспиннер 360°</h3>
+                    <p class="text-gray-600 text-sm mb-4">
+                        Эффектные slow-motion видео с вращением камеры.
+                    </p>
+                    <p class="text-xs text-gray-500">Reels • TikTok • Вау-эффект</p>
+                </div>
+            
+                <!-- LED -->
+                <div class="glass-panel p-8 rounded-3xl text-center border border-gray-200 hover:shadow-xl transition">
+                    <div class="w-20 h-20 mx-auto mb-6 rounded-2xl bg-gradient-to-br from-blue-400 to-purple-400 flex items-center justify-center text-white">
+                        <i data-lucide="pen-tool" class="w-10 h-10"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">LED Мольберт</h3>
+                    <p class="text-gray-600 text-sm mb-4">
+                        Неоновая доска для пожеланий и рисунков.
+                    </p>
+                    <p class="text-xs text-gray-500">Креатив • Атмосфера • Интерактив</p>
+                </div>
+            
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Packages Section -->
+    <section id="packages" class="py-24 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-heading text-4xl md:text-5xl font-bold mb-4 text-gray-900">Наши Пакеты</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Мы подготовили оптимальные решения для мероприятий любого масштаба. Фокус на сервисе, эмоциях и качестве.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Стандарт -->
+                <div class="glass-panel rounded-3xl p-8 reveal hover:-translate-y-2 transition duration-300 border border-gray-200 bg-white shadow-md">
+                    <div class="text-gray-500 text-sm font-semibold uppercase tracking-wider mb-2">Для уютных встреч</div>
+                    <h3 class="font-heading text-2xl font-bold mb-4 text-gray-900">Стандарт</h3>
+                    <p class="text-gray-600 text-sm mb-8">Идеальный набор для небольших дней рождения или корпоративов до 30 человек.</p>
+                    
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-purple-500 shrink-0 mt-0.5"></i>
+                            <span class="text-gray-700 text-sm font-medium">1 интерактивная зона на выбор (Фотобокс или LED)</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-purple-500 shrink-0 mt-0.5"></i>
+                            <span class="text-gray-700 text-sm font-medium">Безлимитная печать или создание видео</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-purple-500 shrink-0 mt-0.5"></i>
+                            <span class="text-gray-700 text-sm font-medium">Стандартный набор веселого реквизита</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-purple-500 shrink-0 mt-0.5"></i>
+                            <span class="text-gray-700 text-sm font-medium">Электронная галерея для скачивания</span>
+                        </li>
+                    </ul>
+                    <a href="#contact" class="block w-full text-center py-3 rounded-full border border-purple-500 text-purple-600 hover:bg-purple-50 hover:text-purple-700 font-semibold transition">Подробнее</a>
+                </div>
+
+                <!-- Премиум -->
+                <div class="relative rounded-3xl p-[2px] reveal transform md:-translate-y-4 shadow-[0_15px_40px_rgba(219,39,119,0.15)] bg-gradient-to-b from-pink-400 to-purple-500">
+                    <div class="relative bg-white rounded-[22px] p-8 h-full">
+                        <div class="absolute top-0 right-0 transform translate-x-2 -translate-y-4">
+                            <span class="bg-gradient-to-r from-pink-500 to-orange-400 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide shadow-md">Популярный</span>
+                        </div>
+                        <div class="text-pink-500 text-sm font-semibold uppercase tracking-wider mb-2">Золотая середина</div>
+                        <h3 class="font-heading text-3xl font-bold mb-4 text-gray-900">Премиум</h3>
+                        <p class="text-gray-600 text-sm mb-8">Идеальный баланс для свадеб и вечеринок. Максимум контента и вовлечения гостей.</p>
+                        
+                        <ul class="space-y-4 mb-8">
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-pink-500 shrink-0 mt-0.5"></i>
+                                <span class="text-gray-700 text-sm font-medium">Любые 2 интерактивные зоны</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-pink-500 shrink-0 mt-0.5"></i>
+                                <span class="text-gray-700 text-sm font-medium">Разработка индивидуального дизайна рамок/видео</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-pink-500 shrink-0 mt-0.5"></i>
+                                <span class="text-gray-700 text-sm font-medium">Расширенный тематический реквизит</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-pink-500 shrink-0 mt-0.5"></i>
+                                <span class="text-gray-700 text-sm font-medium">Работа профессионального оператора-аниматора</span>
+                            </li>
+                        </ul>
+                        <a href="#contact" class="block w-full text-center py-3 rounded-full bg-gradient-to-r from-pink-500 to-purple-500 text-white hover:shadow-lg transition font-semibold">Выбрать пакет</a>
+                    </div>
+                </div>
+
+                <!-- VIP -->
+                <div class="glass-panel rounded-3xl p-8 reveal hover:-translate-y-2 transition duration-300 border border-gray-200 bg-white shadow-md">
+                    <div class="text-gray-500 text-sm font-semibold uppercase tracking-wider mb-2">Масштаб и статус</div>
+                    <h3 class="font-heading text-2xl font-bold mb-4 text-gray-900">VIP</h3>
+                    <p class="text-gray-600 text-sm mb-8">Для масштабных и статусных событий. Полный спектр услуг без ограничений.</p>
+                    
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-purple-500 shrink-0 mt-0.5"></i>
+                            <span class="text-gray-700 text-sm font-medium">Все 3 интерактивные зоны (Фото, 360, Мольберт)</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-purple-500 shrink-0 mt-0.5"></i>
+                            <span class="text-gray-700 text-sm font-medium">Красная ковровая дорожка и VIP ограждения</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-purple-500 shrink-0 mt-0.5"></i>
+                            <span class="text-gray-700 text-sm font-medium">Премиум-реквизит (шляпы, очки, боа, генератор денег)</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-purple-500 shrink-0 mt-0.5"></i>
+                            <span class="text-gray-700 text-sm font-medium">Сборник лучших моментов (Reels) от монтажера</span>
+                        </li>
+                    </ul>
+                    <a href="#contact" class="block w-full text-center py-3 rounded-full border border-purple-500 text-purple-600 hover:bg-purple-50 hover:text-purple-700 font-semibold transition">Подробнее</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Gallery / Moodboard -->
+    <section id="gallery" class="py-24 relative overflow-hidden bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 reveal">
+                <h2 class="font-heading text-4xl md:text-5xl font-bold mb-4 text-gray-900">Как это выглядит</h2>
+                <p class="text-gray-600">Атмосфера, которую мы создаем.</p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 auto-rows-[200px]">
+                <!-- Заглушки для галереи с градиентами и иконками для светлой темы -->
+                <div class="rounded-2xl bg-gradient-to-tr from-purple-100 to-pink-100 reveal flex items-center justify-center overflow-hidden group col-span-2 row-span-2 relative border border-gray-200">
+                    <img src="C:\Users\Admin\Desktop\Фотобокс сайт\1.jpeg" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-white/40 group-hover:bg-white/20 transition duration-300 z-10"></div>
+                    <i data-lucide="play-circle" class="w-16 h-16 text-purple-500 z-20 opacity-80 group-hover:scale-110 transition duration-300"></i>
+                    <p class="absolute bottom-4 left-4 z-20 text-gray-900 font-bold text-sm bg-white/70 px-3 py-1 rounded-full backdrop-blur-sm">Видеоспиннер в действии</p>
+                </div>
+                
+                <div class="rounded-2xl bg-gradient-to-bl from-blue-100 to-purple-50 reveal flex items-center justify-center overflow-hidden group relative border border-gray-200">
+                    <div class="absolute inset-0 bg-white/40 group-hover:bg-white/20 transition duration-300 z-10"></div>
+                    <i data-lucide="image" class="w-10 h-10 text-blue-500 z-20 opacity-80 group-hover:scale-110 transition duration-300"></i>
+                </div>
+                
+                <div class="rounded-2xl bg-gradient-to-br from-pink-100 to-orange-50 reveal flex items-center justify-center overflow-hidden group relative border border-gray-200">
+                    <div class="absolute inset-0 bg-white/40 group-hover:bg-white/20 transition duration-300 z-10"></div>
+                    <i data-lucide="smile" class="w-10 h-10 text-pink-500 z-20 opacity-80 group-hover:scale-110 transition duration-300"></i>
+                </div>
+                
+                <div class="rounded-2xl bg-gradient-to-tl from-green-100 to-blue-50 reveal flex items-center justify-center overflow-hidden group relative border border-gray-200">
+                    <div class="absolute inset-0 bg-white/40 group-hover:bg-white/20 transition duration-300 z-10"></div>
+                    <i data-lucide="users" class="w-10 h-10 text-green-500 z-20 opacity-80 group-hover:scale-110 transition duration-300"></i>
+                </div>
+                
+                <div class="rounded-2xl bg-gradient-to-tr from-yellow-50 to-pink-100 reveal flex items-center justify-center overflow-hidden group relative border border-gray-200">
+                    <div class="absolute inset-0 bg-white/40 group-hover:bg-white/20 transition duration-300 z-10"></div>
+                    <i data-lucide="camera" class="w-10 h-10 text-orange-400 z-20 opacity-80 group-hover:scale-110 transition duration-300"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Why Choose Us -->
+    <section class="py-20 bg-white border-t border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <div class="text-center reveal">
+                    <div class="w-16 h-16 mx-auto bg-purple-100 rounded-2xl flex items-center justify-center mb-6 text-purple-600 transform rotate-3 shadow-sm">
+                        <i data-lucide="zap" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="font-heading text-xl font-bold mb-3 text-gray-900">Легкая интеграция</h3>
+                    <p class="text-gray-600 text-sm">Приезжаем заранее, монтируем за 20 минут. Не требуем сложных технических условий. Все просто и четко.</p>
+                </div>
+                
+                <div class="text-center reveal" style="transition-delay: 100ms;">
+                    <div class="w-16 h-16 mx-auto bg-pink-100 rounded-2xl flex items-center justify-center mb-6 text-pink-600 transform -rotate-3 shadow-sm">
+                        <i data-lucide="diamond" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="font-heading text-xl font-bold mb-3 text-gray-900">Премиальное качество</h3>
+                    <p class="text-gray-600 text-sm">Используем только профессиональные зеркальные камеры, студийный свет и оригинальные расходные материалы.</p>
+                </div>
+
+                <div class="text-center reveal" style="transition-delay: 200ms;">
+                    <div class="w-16 h-16 mx-auto bg-blue-100 rounded-2xl flex items-center justify-center mb-6 text-blue-600 transform rotate-3 shadow-sm">
+                        <i data-lucide="music" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="font-heading text-xl font-bold mb-3 text-gray-900">Атмосфера праздника</h3>
+                    <p class="text-gray-600 text-sm">Наши операторы — это приветливые аниматоры, которые помогут позировать, развеселят и зададут тон вечеринке.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Call to Action / Footer -->
+    <section id="contact" class="py-20 relative bg-gray-50">
+        <div class="absolute inset-0 bg-gradient-to-t from-purple-100/50 to-transparent"></div>
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center reveal">
+            <div class="glass-panel rounded-[3rem] p-10 md:p-16 shadow-xl border border-gray-200 bg-white/80">
+                <h2 class="font-heading text-4xl md:text-5xl font-bold mb-6 text-gray-900">Готовы зажечь на вашем событии?</h2>
+                <p class="text-gray-600 text-lg mb-10 max-w-2xl mx-auto">
+                    Свяжитесь с нами, чтобы обсудить детали, выбрать подходящий пакет и забронировать дату. Сделаем ваш праздник незабываемым вместе!
+                </p>
+                
+                <div class="flex flex-col sm:flex-row justify-center gap-4">
+                    <a href="https://wa.me/77088486092" target="_blank" rel="noopener noreferrer" aria-label="Написать в WhatsApp" class="flex items-center justify-center gap-3 bg-[#25D366] hover:bg-[#20bd5a] text-white px-8 py-4 rounded-full font-bold text-lg transition duration-300 transform hover:-translate-y-1 shadow-lg shadow-[#25D366]/30">
+                        <i data-lucide="message-circle" class="w-6 h-6"></i>
+                        Написать в WhatsApp
+                    </a>
+                    <a href="https://wa.me/77088486092" aria-label="Позвонить" class="flex items-center justify-center gap-3 bg-white hover:bg-gray-50 text-gray-800 px-8 py-4 rounded-full font-bold text-lg transition duration-300 border border-gray-200 shadow-md hover:shadow-lg">
+                        <i data-lucide="phone" class="w-6 h-6"></i>
+                        Позвонить нам
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Copyright -->
+    <footer class="py-8 bg-white border-t border-gray-200 text-center relative z-10">
+        <p class="text-gray-500 text-sm">&copy; 2026 PHOTOBOX_AKTOBE_1. Все права защищены. Создаем эмоции.</p>
+    </footer>
+
+    <!-- Скрипты -->
+    <script>
+        // Инициализация иконок
+        lucide.createIcons();
+
+        // Мобильное меню
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Закрытие мобильного меню при клике на ссылку
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // Плавное появление элементов при скролле (Scroll Reveal Animation)
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100; // Порог видимости
+
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+
+        window.addEventListener("scroll", reveal);
+        // Вызов при загрузке страницы для первого экрана
+        reveal();
+    </script>
+</body>
+</html>
